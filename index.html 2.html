@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Académica Global en Red</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #f1f5f9;
+        }
+
+        .container {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 750px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group { flex: 1; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"], input[type="password"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 14px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px dashed #38bdf8;
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: #0ea5e9;
+            color: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+        }
+
+        button:disabled {
+            background: #475569;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .switch-form a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+            width: auto;
+            margin-top: 0;
+            box-shadow: none;
+        }
+        .logout-btn:hover { background: #dc2626; }
+
+        hr {
+            margin: 30px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.15), rgba(255,255,255,0));
+        }
+
+        .progress-container { margin-top: 20px; display: none; }
+        .progress-bar {
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 3px;
+        }
+        .progress-fill {
+            height: 8px;
+            width: 0%;
+            background: linear-gradient(to right, #34d399, #059669);
+            border-radius: 20px;
+            transition: width 0.1s linear;
+        }
+
+        .task-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+        .task-item {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #f59e0b;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .task-item.graded { border-left-color: #10b981; }
+        .task-item strong { color: #ffffff; display: block; font-size: 15px; }
+
+        .task-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .task-item p.comment { font-size: 13px; color: #94a3b8; margin-top: 8px; font-style: italic; }
+
+        .view-file-btn {
+            background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            padding: 8px 12px;
+            font-size: 13px;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+            width: auto;
+            display: inline-block;
+        }
+        .view-file-btn:hover { background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%); }
+
+        .grading-box {
+            margin-top: 15px;
+            background: rgba(56, 189, 248, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .grading-box label { color: #38bdf8; }
+        .grading-box button { padding: 8px; font-size: 13px; margin-top: 8px; }
+
+        .grade-result {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px dashed #10b981;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .grade-result span { color: #10b981; font-weight: 700; }
+        .empty-message { color: #64748b; text-align: center; font-style: italic; font-size: 14px; padding: 15px 0; }
+
+        /* MODAL / VISUALIZADOR UNIVERSAL */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            width: 95%; max-width: 700px;
+            padding: 25px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .universal-viewer {
+            width: 100%;
+            height: 380px;
+            background: #0f172a;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .universal-viewer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        .universal-viewer img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .office-download-box {
+            text-align: center;
+            color: #cbd5e1;
+            padding: 30px;
+        }
+
+        .office-download-box p { margin-bottom: 15px; font-size: 14px; }
+
+        .office-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+        }
+        .office-btn:hover { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+        .close-modal-btn { background: #475569; width: auto; padding: 6px 15px; font-size: 13px; margin-top: 15px; float: right; }
+    </style>
+</head>
+<body>
+
+    <div id="authContainer" class="container">
+        <div id="loginBox">
+            <h2>🔑 Control Académico Global</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginRole">Elige tu Rol:</label>
+                    <select id="loginRole" required>
+                        <option value="estudiante" selected>Estudiante</option>
+                        <option value="instructor">Instructor / Docente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="loginUser">Nombre de Usuario:</label>
+                    <input type="text" id="loginUser" placeholder="Usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Contraseña:</label>
+                    <input type="password" id="loginPass" placeholder="Contraseña" required>
+                </div>
+                <button type="submit">Ingresar</button>
+            </form>
+            <div class="switch-form" id="registerSwitchBox">
+                ¿Eres estudiante sin cuenta? <a href="#" id="toRegister">Crea una cuenta aquí</a>
+            </div>
+        </div>
+
+        <div id="registerBox" class="hidden">
+            <h2>📝 Portal de Registro Global</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUser">Nombre de Usuario para el Alumno:</label>
+                    <input type="text" id="regUser" placeholder="Ej. estudiante2026" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPass">Asigna una Contraseña:</label>
+                    <input type="password" id="regPass" placeholder="Mínimo 4 caracteres" required>
+                </div>
+                <button type="submit" style="background: linear-gradient(135deg, #34d399 0%, #059669 100%);">Finalizar Registro</button>
+            </form>
+            <div class="switch-form">
+                ¿Ya posees una cuenta? <a href="#" id="toLogin">Identifícate</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="appContainer" class="container hidden">
+        <div class="user-header">
+            <span>👤 Usuario: <strong id="currentUserDisplay" style="color: #38bdf8;"></strong> (<span id="currentRoleDisplay" style="font-weight:bold; color:#34d399;"></span>)</span>
+            <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+
+        <div id="studentFormBox">
+            <h2>📤 Carga de Tareas Académicas</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="studentName">Nombre Completo del Estudiante:</label>
+                    <input type="text" id="studentName" placeholder="Ej. Carlos Mendoza" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentClass">Asignatura / Curso:</label>
+                        <select id="studentClass" required>
+                            <option value="" disabled selected>-- Elige una Asignatura --</option>
+                            <option value="Tecnología de la Información">Tecnología de la Información</option>
+                            <option value="Arquitectura de Hardware">Arquitectura de Hardware</option>
+                            <option value="Redes CISCO & IPv6">Redes CISCO & IPv6</option>
+                            <option value="Diseño Web (HTML5/CSS3)">Diseño Web (HTML5/CSS3)</option>
+                            <option value="Bases de Datos (SQL)">Bases de Datos (SQL)</option>
+                            <option value="Robótica y Electrónica (Arduino)">Robótica y Electrónica (Arduino)</option>
+                            <option value="Idioma Español y Literatura">Idioma Español y Literatura</option>
+                            <option value="Matemáticas Generales">Matemáticas Generales</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentKey">Clave Privada de la Tarea:</label>
+                        <input type="password" id="studentKey" placeholder="Código de protección" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="taskFile">Cargar documento (PDF, Código, Foto, Bloc de notas, Excel, Presentaciones):</label>
+                    <input type="file" id="taskFile" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskComments">Comentarios u observaciones de entrega:</label>
+                    <textarea id="taskComments" rows="2" placeholder="Escribe notas para el Instructor aquí..."></textarea>
+                </div>
+                <button type="submit" id="submitBtn">Enviar Documentación al Servidor Cloud</button>
+            </form>
+
+            <div class="progress-container" id="progressContainer">
+                <p>Sincronizando archivo codificado con la nube transaccional...</p>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <hr>
+        </div>
+
+        <h3 id="pendingTitle">📥 Entregas en Revisión</h3>
+        <div id="pendingTaskList" class="task-list"></div>
+
+        <h3 id="gradedTitle" style="color: #10b981;">✅ Calificaciones e Historial</h3>
+        <div id="gradedTaskList" class="task-list"></div>
+    </div>
+
+    <div id="fileModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:#ffffff; margin-top:0;">🔍 Visor Universal en Red</h3>
+            <p id="modalFileName" style="font-size:14px; font-weight:600; color:#38bdf8; margin-bottom:5px;"></p>
+            <p id="modalFileInfo" style="font-size:12px; color:#94a3b8;"></p>
+            
+            <div class="universal-viewer" id="universalViewer"></div>
+            
+            <button class="close-modal-btn" id="closeModalBtn">Cerrar Visor</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // CONFIGURACIÓN DE TU BASE DE DATOS
+        const firebaseConfig = {
+            databaseURL: "https://base-de-datos-para-tareas-default-rtdb.firebaseio.com/" 
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Referencias base de Firebase
+        const dbRef = ref(db, 'academic_tasks');
+        const dbUsersRef = ref(db, 'academic_users');
+
+        // Repositorios locales estructurados
+        let studentDatabase = { "alumno": "123" };
+        let globalTasks = []; 
+
+        const INSTRUCTOR_USER = "Instructor";
+        const INSTRUCTOR_PASS = "1nstructor2026";
+
+        let sessionUser = "";
+        let sessionRole = "";
+
+        // Elementos DOM
+        const authContainer = document.getElementById('authContainer');
+        const appContainer = document.getElementById('appContainer');
+        const loginBox = document.getElementById('loginBox');
+        const registerBox = document.getElementById('registerBox');
+        const loginRole = document.getElementById('loginRole');
+        const registerSwitchBox = document.getElementById('registerSwitchBox');
+        const studentFormBox = document.getElementById('studentFormBox');
+        const pendingTaskList = document.getElementById('pendingTaskList');
+        const gradedTaskList = document.getElementById('gradedTaskList');
+
+        const fileModal = document.getElementById('fileModal');
+        const modalFileName = document.getElementById('modalFileName');
+        const modalFileInfo = document.getElementById('modalFileInfo');
+        const universalViewer = document.getElementById('universalViewer');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Escucha en tiempo real de Firebase
+        function EscucharCambiosBaseDatos() {
+            onValue(dbUsersRef, (snapshot) => {
+                const data = snapshot.val();
+                if (data) { studentDatabase = { ...studentDatabase, ...data }; }
+            });
+
+            onValue(dbRef, (snapshot) => {
+                const data = snapshot.val();
+                globalTasks = [];
+                if (data) {
+                    Object.keys(data).forEach(id => {
+                        globalTasks.push({ id, ...data[id] });
+                    });
+                    globalTasks.sort((a,b) => new Date(b.fecha) - new Date(a.fecha));
+                }
+                if (sessionUser) { renderizarTareas(); }
+            });
+        }
+
+        function cargarPanelPrincipal() {
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            document.getElementById('currentUserDisplay').innerText = sessionUser;
+            document.getElementById('currentRoleDisplay').innerText = sessionRole;
+
+            authContainer.classList.add('hidden');
+            appContainer.classList.remove('hidden');
+
+            if (sessionRole === 'Instructor') {
+                studentFormBox.classList.add('hidden');
+                document.getElementById('pendingTitle').innerText = "📥 Trabajos Recibidos (Cualquier Navegador)";
+            } else {
+                studentFormBox.classList.remove('hidden');
+                document.getElementById('pendingTitle').innerText = "📥 Tus Entregas en Revisión";
+            }
+            renderizarTareas();
+        }
+
+        function renderizarTareas() {
+            pendingTaskList.innerHTML = '';
+            gradedTaskList.innerHTML = '';
+
+            let totalPendientes = 0;
+            let totalCalificadas = 0;
+
+            globalTasks.forEach((task) => {
+                if (sessionRole === 'Estudiante' && task.subidoPor !== sessionUser) return;
+
+                const card = document.createElement('div');
+                card.className = `task-item ${task.calificada ? 'graded' : ''}`;
+                
+                let infoExtra = '';
+                let botonInspeccionar = '';
+
+                if (sessionRole === 'Instructor') {
+                    botonInspeccionar = `<button class="view-file-btn" data-id="${task.id}">🔍 Inspeccionar Archivo</button>`;
+                }
+
+                if (!task.calificada) {
+                    totalPendientes++;
+                    if (sessionRole === 'Instructor') {
+                        infoExtra = `
+                            <div class="grading-box">
+                                <label><strong>Asignar Nota Final:</strong></label>
+                                <input type="number" id="score-${task.id}" placeholder="Punteo (0-100)" min="0" max="100" style="margin:5px 0;" required>
+                                <textarea id="feedback-${task.id}" rows="2" placeholder="Observaciones y correcciones del docente..." required></textarea>
+                                <button class="publish-grade-btn" data-id="${task.id}">Publicar Calificación Remota</button>
+                            </div>
+                        `;
+                    }
+                } else {
+                    totalCalificadas++;
+                    infoExtra = `
+                        <div class="grade-result">
+                            📢 <span>Nota Asignada: ${task.nota}/100</span><br>
+                            💬 <span>Comentario del Instructor:</span> "${task.feedback}"
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <strong>📄 Archivo: ${task.fileName}</strong>
+                    <div class="task-info-grid">
+                        <span>👤 Alumno: ${task.alumno}</span>
+                        <span>🏫 Asignatura: ${task.materia}</span>
+                        <span>🕒 Registrado: ${task.fecha}</span>
+                        <span>🔑 Validado por: ${task.subidoPor}</span>
+                    </div>
+                    ${task.comments ? `<p class="comment">💬 Nota del alumno: "${task.comments}"</p>` : ''}
+                    ${botonInspeccionar}
+                    ${infoExtra}
+                `;
+
+                if (task.calificada) gradedTaskList.appendChild(card);
+                else pendingTaskList.appendChild(card);
+            });
+
+            // Asignar eventos de click dinámicos para el rol instructor
+            document.querySelectorAll('.view-file-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => abrirVisorUniversal(e.target.dataset.id));
+            });
+            document.querySelectorAll('.publish-grade-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => calificarTarea(e.target.dataset.id));
+            });
+
+            if (totalPendientes === 0) pendingTaskList.innerHTML = '<p class="empty-message">No hay tareas pendientes en este bloque.</p>';
+            if (totalCalificadas === 0) gradedTaskList.innerHTML = '<p class="empty-message">No hay registros calificados aún.</p>';
+        }
+
+        // Visor universal adjuntado al entorno modular
+        function abrirVisorUniversal(taskId) {
+            const task = globalTasks.find(t => t.id === taskId);
+            if(!task) return;
+
+            modalFileName.innerText = `📄 Archivo: ${task.fileName}`;
+            modalFileInfo.innerText = `Enviado por: ${task.alumno} para ${task.materia}.`;
+            
+            universalViewer.innerHTML = '';
+            const fileExtension = task.fileName.split('.').pop().toLowerCase();
+
+            if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(fileExtension)) {
+                const img = document.createElement('img');
+                img.src = task.fileDataUrl;
+                universalViewer.appendChild(img);
+            } 
+            else if (['pdf', 'html', 'txt', 'js', 'css', 'sql', 'json'].includes(fileExtension)) {
+                const iframe = document.createElement('iframe');
+                iframe.src = task.fileDataUrl;
+                universalViewer.appendChild(iframe);
+            } 
+            else {
+                universalViewer.innerHTML = `
+                    <div class="office-download-box">
+                        <p>🖥️ <strong>Archivo Binario u Office Detectado (${fileExtension.toUpperCase()})</strong></p>
+                        <p style="color:#94a3b8; font-size:13px;">Este documento fue recibido correctamente desde la red remota. Haz clic abajo para abrirlo:</p>
+                        <a href="${task.fileDataUrl}" download="${task.fileName}" class="office-btn">📥 Abrir / Descargar Documento</a>
+                    </div>
+                `;
+            }
+            fileModal.classList.add('active');
+        }
+
+        function calificarTarea(taskId) {
+            const notaInput = document.getElementById(`score-${taskId}`);
+            const feedbackInput = document.getElementById(`feedback-${taskId}`);
+            const nota = notaInput.value;
+            const feedback = feedbackInput.value.trim();
+
+            if (nota === '' || feedback === '') {
+                alert('⚠️ Completa el punteo y la retroalimentación.');
+                return;
+            }
+
+            const specificTaskRef = ref(db, 'academic_tasks/' + taskId);
+            update(specificTaskRef, {
+                calificada: true,
+                nota: nota,
+                feedback: feedback
+            }).then(() => {
+                alert('✅ Calificación sincronizada globalmente.');
+            });
+        }
+
+        // Manejadores de Formularios y Eventos Estándar
+        loginRole.addEventListener('change', function() {
+            if (this.value === 'instructor') registerSwitchBox.classList.add('hidden');
+            else registerSwitchBox.classList.remove('hidden');
+        });
+
+        document.getElementById('toRegister').addEventListener('click', () => { loginBox.classList.add('hidden'); registerBox.classList.remove('hidden'); });
+        document.getElementById('toLogin').addEventListener('click', () => { registerBox.classList.add('hidden'); loginBox.classList.remove('hidden'); });
+        closeModalBtn.addEventListener('click', () => { fileModal.classList.remove('active'); });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('regUser').value.trim();
+            const pass = document.getElementById('regPass').value;
+
+            if (user.toLowerCase() === 'instructor' || studentDatabase[user]) {
+                alert('⚠️ Nombre inválido o ya registrado de forma global.');
+                return;
+            }
+            
+            const userRef = ref(db, 'academic_users/' + user);
+            set(userRef, pass).then(() => {
+                alert('🎉 Cuenta distribuida con éxito en la red global.');
+                registerBox.classList.add('hidden'); loginBox.classList.remove('hidden');
+            });
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = loginRole.value;
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+
+            if (role === 'instructor') {
+                if (user === INSTRUCTOR_USER && pass === INSTRUCTOR_PASS) {
+                    sessionUser = user; sessionRole = "Instructor";
+                    cargarPanelPrincipal();
+                } else { alert('❌ Credenciales del Instructor incorrectas.'); }
+            } else {
+                if (studentDatabase[user] && studentDatabase[user] === pass) {
+                    sessionUser = user; sessionRole = "Estudiante";
+                    cargarPanelPrincipal();
+                } else { alert('❌ Credenciales del estudiante incorrectas.'); }
+            }
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('studentName');
+            const classInput = document.getElementById('studentClass');
+            const fileInput = document.getElementById('taskFile');
+            const commentsInput = document.getElementById('taskComments');
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            submitBtn.disabled = true;
+            progressContainer.style.display = 'block';
+            let width = 0;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const dataUrlAsignado = evt.target.result;
+
+                const newTask = {
+                    alumno: nameInput.value.trim(),
+                    materia: classInput.value,
+                    fileName: file.name,
+                    fileDataUrl: dataUrlAsignado, 
+                    comments: commentsInput.value.trim(),
+                    subidoPor: sessionUser,
+                    fecha: new Date().toLocaleString(),
+                    calificada: false,
+                    nota: null,
+                    feedback: ""
+                };
+
+                const interval = setInterval(() => {
+                    if (width >= 100) {
+                        clearInterval(interval);
+                        
+                        const newPostRef = push(dbRef);
+                        set(newPostRef, newTask).then(() => {
+                            progressContainer.style.display = 'none';
+                            submitBtn.disabled = false;
+                            fileInput.value = ''; commentsInput.value = '';
+                            alert('¡Documento enviado a la nube! Ya es visible para el instructor en cualquier navegador.');
+                        });
+                        
+                    } else {
+                        width += 25; progressFill.style.width = width + '%';
+                    }
+                }, 50);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            appContainer.classList.add('hidden');
+            authContainer.classList.remove('hidden');
+            loginRole.value = 'estudiante';
+            registerSwitchBox.classList.remove('hidden');
+            sessionUser = "";
+            sessionRole = "";
+        });
+
+        // Inicializar sincronización activa
+        EscucharCambiosBaseDatos();
+    </script>
+</body>
+</html>
